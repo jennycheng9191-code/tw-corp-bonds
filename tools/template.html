@@ -40,7 +40,7 @@ button.lk{background:none;border:0;padding:0;color:var(--accent);text-decoration
 <div class="bar"><div class="grp" id="per" role="group" aria-label="期間"></div><div class="grp" id="kind" role="group" aria-label="種類"></div></div>
 <section class="card" id="sum"></section>
 <section class="card"><h2>每月發行金額</h2><div class="sub">單位：億元，2025 年起，含已排定還沒發行的</div><div class="lg" id="lg1"></div><div id="c1"></div></section>
-<section class="card"><div class="head"><h2>主辦承銷商排名</h2><div class="grp" id="by" role="group" aria-label="排名依據"></div></div><div class="sub" id="usub"></div><div class="scroll" id="und"></div></section>
+<section class="card"><h2>主辦承銷商排名（件數）</h2><div class="sub" id="usub"></div><div class="scroll" id="und"></div></section>
 <section class="card"><h2>發行人前 10 名</h2><div class="sub">依發行金額，點名字看明細</div><div class="scroll" id="iss"></div></section>
 <section class="card"><h2>票面利率</h2><div class="sub">每一點是一檔新券，2022 年起。不受上面的期間影響</div><div class="bar" style="margin:12px 0"><div class="grp" id="ord" role="group" aria-label="順位"></div><div class="grp" id="ten" role="group" aria-label="年期"></div></div><div class="lg" id="lg2"></div><div id="c2"></div>
 <h3 id="mh"></h3><div class="scroll" id="mat"></div></section>
@@ -49,8 +49,8 @@ button.lk{background:none;border:0;padding:0;color:var(--accent);text-decoration
 <li>資料出處：<a href="https://www.tpex.org.tw/openapi/">櫃買中心 OpenAPI</a> 的公司債、金融債發行資料，每天更新。不含私募債，也不含可轉債。</li>
 <li>官方名單只有還沒到期的券。2025 年起看起來完整，但提前贖回的會缺；2024 年少了已到期的短天期券，總額會偏低。</li>
 <li>金額只算新臺幣計價的券。外幣券只列在明細，不加總。</li>
-<li>一件＝同一發行人的同一期別。同一件分給不同承銷商時，各算一件，所以件數加總會多於總件數。</li>
-<li>承銷商是官方登記的主辦。一件通常還有很多家協辦，各有自己的承銷金額，但官方資料沒有，所以這裡的金額是「主辦案件的總金額」，會比主辦實際承銷的多。例如台電 115-5 共 106.3 億，主辦富邦證券自己承銷 18 億，其餘由 15 家協辦。一檔登記兩家主辦時，金額平分。銀行和同集團的證券分開算。</li>
+<li>一件＝同一發行人的同一期別。同一件分給不同承銷商時，各算一件，所以件數加總會多於總件數。件數占比的分母是所有主辦件數的加總。</li>
+<li>承銷商只算官方登記的主辦。一件通常還有很多家協辦，各有自己的承銷金額，但這份官方資料沒有，所以排名只看件數，不列金額。一檔登記兩家主辦時，各算一件。</li>
 <li>登記「自行銷售」「無」、空白，或承銷商就是發行銀行自己的，算「自行銷售或未登記」，不列入排名。</li>
 <li>評等：債券本身有評等就用債券的，有擔保的看保證機構，其餘用發行人的。AA 含 AA+ 到 AA−；A 以下含 A+ 以下。只有國際評等的不分組。</li>
 <li>次順位是依官方的擔保代碼與說明判斷，包含保險公司和銀行的資本債。壽險公司的債與銀行永續債一律歸為次順位，其中少數官方登記為無擔保。永續債沒有到期日，通常可提前贖回。</li>
@@ -72,7 +72,7 @@ function plot(box,H,lo,hi,dec){const W=Math.max(280,box.clientWidth),L=48,R=10,T
 const KIND=['公司債','金融債'],G=['AAA','AA','A'],GN={AAA:'AAA',AA:'AA',A:'A 以下'},TW=D.bonds.filter(b=>!b.f);
 const today=new Date(Date.now()+288e5).toISOString().slice(0,10),back=(d,n)=>`${+d.slice(0,4)-n}${d.slice(4)}`,sum=a=>a.reduce((x,b)=>x+b.a,0),cid=b=>`${b.k}|${b.c}|${b.s}`,cases=a=>new Set(a.map(cid)).size;
 const yr=y=>y?`${+y.toFixed(1)} 年`:'永續',un=b=>b.u.length?b.u.join('、'):'自行銷售或未登記',pct=x=>fx(x,2)+'%',yi=x=>fx(x,x<100&&x%1?1:0);
-const S={p:'12',k:-1,by:'a',o:'無擔保',t:5,q:''};
+const S={p:'12',k:-1,o:'無擔保',t:5,q:''};
 const years=[...new Set(D.bonds.map(b=>b.d.slice(0,4)))].filter(y=>y>='2024').sort().reverse();
 function range(p){return p==='12'?[back(today,1),today]:[`${+p-1}-12-31`,`${p}-12-31`]}
 const pick=(A,[a,b])=>A.filter(x=>x.d>a&&x.d<=b&&(S.k<0||x.k===S.k));
@@ -82,17 +82,16 @@ const hbar=(v,m)=>el('div',{class:'hb'},el('i',{style:`width:${Math.max(.5,v/m*1
 const find=(t)=>{S.q=t;$('q').value=t;list();$('listcard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const link=t=>el('button',{type:'button',class:'lk',on:{click:()=>find(t)}},t);
 function draw(){
-  press($('per'),[['12','近 12 個月'],...years.map(y=>[y,y+' 年'])],S.p,v=>S.p=v);press($('kind'),[[-1,'全部'],[0,'公司債'],[1,'金融債']],S.k,v=>S.k=v);press($('by'),[['a','看金額'],['n','看件數']],S.by,v=>S.by=v);
+  press($('per'),[['12','近 12 個月'],...years.map(y=>[y,y+' 年'])],S.p,v=>S.p=v);press($('kind'),[[-1,'全部'],[0,'公司債'],[1,'金融債']],S.k,v=>S.k=v);
   const R=range(S.p),A=pick(TW,R),tot=sum(A),kn=S.k<0?'公司債與金融債':KIND[S.k],prev=S.p==='12'?[back(R[0],1),R[0]]:[`${+S.p-2}-12-31`,`${+S.p-1}-12-31`],P=prev[0]>='2024-12-31'&&(S.p==='12'||R[1]<=today)?sum(pick(TW,prev)):0;
-  const agg=new Map();let own=0;for(const b of A){if(!b.u.length){own+=b.a;continue}for(const u of b.u){const x=agg.get(u)||agg.set(u,{a:0,c:new Set,i:new Set}).get(u);x.a+=b.a/b.u.length;x.c.add(cid(b));x.i.add(b.c)}}
-  const U=[...agg].map(([n,x])=>({n,a:x.a,c:x.c.size,i:x.i.size})).sort((x,y)=>S.by==='a'?y.a-x.a:y.c-x.c||y.a-x.a),T=U[0];
+  const agg=new Map(),own=A.filter(b=>!b.u.length);for(const b of A)for(const u of b.u){const x=agg.get(u)||agg.set(u,{c:new Set,i:new Set}).get(u);x.c.add(cid(b));x.i.add(b.c)}
+  const U=[...agg].map(([n,x])=>({n,c:x.c.size,i:x.i.size})).sort((x,y)=>y.c-x.c||y.i-x.i),T=U[0],uc=U.reduce((s,u)=>s+u.c,0);
   const tile=(a,b,c)=>el('div',{},el('div',{class:'sub'},a),el('b',{},b),el('div',{class:'sub'},c));
   $('sum').replaceChildren(el('h2',{},S.p==='12'?`近 12 個月的${kn}`:`${S.p} 年的${kn}`),el('div',{class:'sub'},R[1]>today?'含已排定還沒發行的':S.p==='12'?`到 ${R[1]} 為止的一年`:S.p==='2024'?'少了已到期的短天期券，總額偏低':''),
-    el('div',{class:'tiles'},tile('發行金額',fx(tot,0)+' 億',P?`比前一年 ${sg((tot/P-1)*100,1)}%`:''),tile('案件',`${cases(A)} 件`,`共 ${A.length} 檔券`),tile('發行人',`${new Set(A.map(b=>b.c)).size} 家`,''),tile(S.by==='a'?'主辦案件金額最多':'主辦件數最多',T?T.n:'–',T?`${fx(T.a,0)} 億，${T.c} 件`:'')));
+    el('div',{class:'tiles'},tile('發行金額',fx(tot,0)+' 億',P?`比前一年 ${sg((tot/P-1)*100,1)}%`:''),tile('案件',`${cases(A)} 件`,`共 ${A.length} 檔券`),tile('發行人',`${new Set(A.map(b=>b.c)).size} 家`,''),tile('主辦件數最多',T?U.filter(u=>u.c===T.c).map(u=>u.n).join('、'):'–',T?`${T.c} 件，占 ${fx(T.c/uc*100,1)}%`:'')));
   months();
-  $('usub').textContent=`${S.p==='12'?'近 12 個月':S.p+' 年'}。整件金額都算給主辦，不是主辦自己實際承銷的金額，協辦也沒有列出來。另有 ${fx(own,0)} 億是自行銷售或未登記。點名字看明細`;
-  const ua=sum(A)-own,mx=Math.max(...U.map(u=>S.by==='a'?u.a:u.c));
-  table($('und'),[['名次'],['主辦承銷商',1],['',1],['主辦案件金額 億'],['占比 %'],['件數'],['發行人']],U.map((u,i)=>[i+1,link(u.n),hbar(S.by==='a'?u.a:u.c,mx),fx(u.a,0),fx(u.a/ua*100,1),u.c,u.i]));
+  $('usub').textContent=`${S.p==='12'?'近 12 個月':S.p+' 年'}。只算登記的主辦，協辦不在內。另有 ${cases(own)} 件是自行銷售或未登記。點名字看明細`;
+  table($('und'),[['名次'],['主辦承銷商',1],['',1],['件數'],['件數占比 %'],['發行人']],U.map(u=>[U.findIndex(x=>x.c===u.c)+1,link(u.n),hbar(u.c,T.c),u.c,fx(u.c/uc*100,1),u.i]));
   const ig=new Map();for(const b of A){const x=ig.get(b.c)||ig.set(b.c,{n:b.n,a:0,c:new Set}).get(b.c);x.a+=b.a;x.c.add(cid(b))}
   const I=[...ig.values()].sort((x,y)=>y.a-x.a).slice(0,10);table($('iss'),[['名次'],['發行人',1],['',1],['金額 億'],['占比 %'],['件數']],I.map((x,i)=>[i+1,link(x.n),hbar(x.a,I[0].a),fx(x.a,0),fx(x.a/tot*100,1),x.c.size]));
   coupon();list()}
@@ -121,7 +120,7 @@ function coupon(){
   $('mh').textContent=`近 90 天新券票面利率的中位數：${S.o}`;
   table($('mat'),[['評等',1],...TEN[S.o].map(t=>[yr(t)])],G.map(g=>[GN[g],...TEN[S.o].map(t=>{const X=N.filter(b=>b.g===g&&b.y===t);return X.length?el('span',{},pct(med(X.map(b=>b.p))),el('span',{class:'sub'},`（${X.length} 檔）`)):'–'})]))}
 function list(){const q=S.q.trim().toLowerCase(),A=pick(D.bonds,range(S.p)).filter(b=>!q||`${b.n} ${b.b} ${b.i} ${un(b)}`.toLowerCase().includes(q)).reverse();
-  $('tsub').textContent=`${A.length} 檔，新臺幣合計 ${fx(sum(A.filter(b=>!b.f)),0)} 億`;
+  $('tsub').textContent=`${A.length} 檔，發行金額合計 ${fx(sum(A.filter(b=>!b.f)),0)} 億`;
   table($('tab'),[['發行日',1],['發行人',1],['債券',1],['種類',1],['年期'],['票面 %'],['金額 億'],['順位',1],['評等',1],['主辦承銷商',1]],A.map(b=>[b.d,b.n,b.b||b.s,KIND[b.k],yr(b.y),b.v?'零息':fx(b.p,3),yi(b.a)+(b.f?'（外幣）':''),b.o,b.r||'–',un(b)]))}
 $('q').addEventListener('input',e=>{S.q=e.target.value;list()});$('clr').addEventListener('click',()=>{S.q=$('q').value='';list()});
 const up=D.bonds.filter(b=>b.d>=today);$('nsub').textContent=up.length?`已登記、還沒發行的 ${cases(up)} 件，新臺幣合計 ${fx(sum(up.filter(b=>!b.f)),0)} 億元。官方大約提前一到兩週登記`:'目前沒有已登記、還沒發行的券';
