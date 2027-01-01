@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣公司債與金融債：發行與承銷</title>
+<meta name="description" content="台灣公司債、金融債每天的新發行、票面利率與承銷商排名，每日更新。">
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#0E1116;--card:#171B22;--line:#2A303A;--grid:#262C36;--text:#E8EAED;--text2:#A3ACB8;--hover:#1F2530;
+--k0:#338ced;--k1:#e76624;--k2:#00a888;--k3:#d28e05;--accent:#338ced;--good:#ec6a6a;--bad:#3fb765}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F5F6F8;--card:#fff;--line:#DDE1E7;--grid:#E9ECF0;--text:#191919;--text2:#5B6470;--hover:#F0F3F7;
+--k0:#257de0;--k1:#f47230;--k2:#00b894;--k3:#f2a600;--accent:#257de0;--good:#c62f30;--bad:#0b7a2a}}
+:root[data-theme=light]{color-scheme:light;--bg:#F5F6F8;--card:#fff;--line:#DDE1E7;--grid:#E9ECF0;--text:#191919;--text2:#5B6470;--hover:#F0F3F7;
+--k0:#257de0;--k1:#f47230;--k2:#00b894;--k3:#f2a600;--accent:#257de0;--good:#c62f30;--bad:#0b7a2a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#theme{flex:none}
+.sub{color:var(--text2);font-size:13px}.warn{border:1px solid var(--k3);border-radius:8px;padding:8px 12px;margin:12px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:18px 0}.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--hover)}button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--text2);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 0}.tiles b{display:block;font-size:25px;line-height:1.3;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .card{margin:0 0 16px;min-width:0}.up{color:var(--good)}.dn{color:var(--bad)}
+svg{display:block;width:100%}svg text{fill:var(--text2);font-size:12px}svg text.v{fill:var(--text);font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--text2);font-weight:500;font-size:13px}th.l,td.l{text-align:left}
+.list{max-height:520px;overflow:auto}.list th{position:sticky;top:0;background:var(--card)}a{color:var(--accent)}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:0 6px 20px #0006;display:none;z-index:9}
+#tip div{display:flex;gap:8px}#tip b{margin-left:auto;padding-left:14px}details summary{cursor:pointer;color:var(--text2)}li{margin:4px 0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h3{font-size:15px;margin:18px 0 4px}.hb{width:clamp(70px,22vw,260px)}.hb i{display:block;height:12px;background:var(--k0);border-radius:0 4px 4px 0}
+button.lk{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline}input{font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-width:min(260px,100%)}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tiles b{font-size:21px}.two{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body><main>
+<div class="top"><h1>台灣公司債與金融債：發行與承銷</h1><button type="button" id="theme"></button></div><div class="sub" id="asof"></div><div id="stale"></div>
+<section class="card" style="margin-top:16px"><h2>即將發行</h2><div class="sub" id="nsub"></div><div class="scroll" id="next"></div></section>
+<div class="bar"><div class="grp" id="per" role="group" aria-label="期間"></div><div class="grp" id="kind" role="group" aria-label="種類"></div></div>
+<section class="card" id="sum"></section>
+<section class="card"><h2>每月發行金額</h2><div class="sub">單位：億元，2025 年起，含已排定還沒發行的</div><div class="lg" id="lg1"></div><div id="c1"></div></section>
+<section class="card"><div class="head"><h2>承銷商排名</h2><div class="grp" id="by" role="group" aria-label="排名依據"></div></div><div class="sub" id="usub"></div><div class="scroll" id="und"></div></section>
+<section class="card"><h2>發行人前 10 名</h2><div class="sub">依發行金額，點名字看明細</div><div class="scroll" id="iss"></div></section>
+<section class="card"><h2>票面利率</h2><div class="sub">每一點是一檔新券，2022 年起。不受上面的期間影響</div><div class="bar" style="margin:12px 0"><div class="grp" id="ord" role="group" aria-label="順位"></div><div class="grp" id="ten" role="group" aria-label="年期"></div></div><div class="lg" id="lg2"></div><div id="c2"></div>
+<h3 id="mh"></h3><div class="scroll" id="mat"></div></section>
+<section class="card" id="listcard"><h2>發行明細</h2><div class="bar" style="margin:8px 0"><input id="q" type="search" placeholder="搜尋發行人、債券、承銷商" aria-label="搜尋"><button type="button" id="clr">清除</button><span class="sub" id="tsub"></span></div><div class="scroll list" tabindex="0" id="tab"></div></section>
+<details class="card"><summary>算法與注意事項</summary><ul>
+<li>資料出處：<a href="https://www.tpex.org.tw/openapi/">櫃買中心 OpenAPI</a> 的公司債、金融債發行資料，每天更新。不含私募債，也不含可轉債。</li>
+<li>官方名單只有還沒到期的券。2025 年起看起來完整，但提前贖回的會缺；2024 年少了已到期的短天期券，總額會偏低。</li>
+<li>金額只算新臺幣計價的券。外幣券只列在明細，不加總。</li>
+<li>一件＝同一發行人的同一期別。同一件分給不同承銷商時，各算一件，所以件數加總會多於總件數。</li>
+<li>承銷商是登記的主辦，協辦看不到。一檔登記兩家時，金額平分。銀行和同集團的證券分開算。</li>
+<li>登記「自行銷售」「無」、空白，或承銷商就是發行銀行自己的，算「自行銷售或未登記」，不列入排名。</li>
+<li>評等：債券本身有評等就用債券的，有擔保的看保證機構，其餘用發行人的。AA 含 AA+ 到 AA−；A 以下含 A+ 以下。只有國際評等的不分組。</li>
+<li>次順位是依官方的擔保代碼與說明判斷，包含保險公司和銀行的資本債。壽險公司的債與銀行永續債一律歸為次順位，其中少數官方登記為無擔保。永續債沒有到期日，通常可提前贖回。</li>
+<li>統計與分類為自行計算，非官方數字。僅供參考，不是投資建議。</li></ul></details>
+</main><div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k==='on'?Object.entries(a.on).forEach(([n,f])=>e.addEventListener(n,f)):e.setAttribute(k,a[k]);e.append(...c);return e};
+const sv=(t,a={},s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;return e};
+const fx=(x,n)=>x==null?'–':x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}),sg=(x,n)=>(x>0?'+':x<0?'−':'')+fx(Math.abs(x),n);
+function press(box,items,cur,cb){box.replaceChildren(...items.map(([v,l])=>el('button',{type:'button','aria-pressed':cur===v,on:{click:()=>{cb(v);draw()}}},l)))}
+function tip(ev,rows){const t=$('tip');t.replaceChildren(...rows.map(([a,b])=>el('div',{},a,...(b==null?[]:[el('b',{},b)]))));t.style.display='block';const r=ev.type==='focus'?ev.target.getBoundingClientRect():null,x=r?r.right:ev.clientX,y=r?r.top:ev.clientY;
+  t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=Math.max(8,Math.min(y+14,innerHeight-t.offsetHeight-8))+'px'}
+const hide=()=>$('tip').style.display='none';
+function ticks(lo,hi){const p=10**Math.floor(Math.log10((hi-lo)/4||1));let st=10*p;for(const k of[1,2,2.5,5,10])if((hi-lo)/(k*p)<=5){st=k*p;break}const a=[];for(let v=Math.floor(lo/st+1e-9)*st;v<hi+st-1e-9;v+=st)a.push(+v.toFixed(6));return a}
+function plot(box,H,lo,hi,dec){const W=Math.max(280,box.clientWidth),L=48,R=10,T=20,B=28,tk=ticks(lo,hi),a=tk[0],b=tk.at(-1),y=v=>T+(H-T-B)*(1-(v-a)/(b-a)),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'group'});
+  for(const v of tk)s.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0&&a<0?'var(--text2)':'var(--grid)'}),sv('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},fx(v,dec)));box.replaceChildren(s);return{s,W,L,R,T,B,H,y}}
+const KIND=['公司債','金融債'],G=['AAA','AA','A'],GN={AAA:'AAA',AA:'AA',A:'A 以下'},TW=D.bonds.filter(b=>!b.f);
+const today=new Date(Date.now()+288e5).toISOString().slice(0,10),back=(d,n)=>`${+d.slice(0,4)-n}${d.slice(4)}`,sum=a=>a.reduce((x,b)=>x+b.a,0),cid=b=>`${b.k}|${b.c}|${b.s}`,cases=a=>new Set(a.map(cid)).size;
+const yr=y=>y?`${+y.toFixed(1)} 年`:'永續',un=b=>b.u.length?b.u.join('、'):'自行銷售或未登記',pct=x=>fx(x,2)+'%',yi=x=>fx(x,x<100&&x%1?1:0);
+const S={p:'12',k:-1,by:'a',o:'無擔保',t:5,q:''};
+const years=[...new Set(D.bonds.map(b=>b.d.slice(0,4)))].filter(y=>y>='2024').sort().reverse();
+function range(p){return p==='12'?[back(today,1),today]:[`${+p-1}-12-31`,`${p}-12-31`]}
+const pick=(A,[a,b])=>A.filter(x=>x.d>a&&x.d<=b&&(S.k<0||x.k===S.k));
+const col=(x,w,y1,y0,fill)=>{const h=Math.max(1,y0-y1),r=Math.min(4,h,w/2);return sv('path',{d:`M${x-w/2},${y0}V${y1+r}Q${x-w/2},${y1} ${x-w/2+r},${y1}H${x+w/2-r}Q${x+w/2},${y1} ${x+w/2},${y1+r}V${y0}Z`,fill})};
+function table(box,H,rows){box.replaceChildren(el('table',{},el('thead',{},el('tr',{},...H.map(h=>el('th',h[1]?{class:'l'}:{},h[0])))),el('tbody',{},...rows.map(r=>el('tr',{},...r.map((c,i)=>el('td',H[i][1]?{class:'l'}:{},c)))))))}
+const hbar=(v,m)=>el('div',{class:'hb'},el('i',{style:`width:${Math.max(.5,v/m*100)}%`}));
+const find=(t)=>{S.q=t;$('q').value=t;list();$('listcard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const link=t=>el('button',{type:'button',class:'lk',on:{click:()=>find(t)}},t);
+function draw(){
+  press($('per'),[['12','近 12 個月'],...years.map(y=>[y,y+' 年'])],S.p,v=>S.p=v);press($('kind'),[[-1,'全部'],[0,'公司債'],[1,'金融債']],S.k,v=>S.k=v);press($('by'),[['a','看金額'],['n','看件數']],S.by,v=>S.by=v);
+  const R=range(S.p),A=pick(TW,R),tot=sum(A),kn=S.k<0?'公司債與金融債':KIND[S.k],prev=S.p==='12'?[back(R[0],1),R[0]]:[`${+S.p-2}-12-31`,`${+S.p-1}-12-31`],P=prev[0]>='2024-12-31'&&(S.p==='12'||R[1]<=today)?sum(pick(TW,prev)):0;
+  const agg=new Map();let own=0;for(const b of A){if(!b.u.length){own+=b.a;continue}for(const u of b.u){const x=agg.get(u)||agg.set(u,{a:0,c:new Set,i:new Set}).get(u);x.a+=b.a/b.u.length;x.c.add(cid(b));x.i.add(b.c)}}
+  const U=[...agg].map(([n,x])=>({n,a:x.a,c:x.c.size,i:x.i.size})).sort((x,y)=>S.by==='a'?y.a-x.a:y.c-x.c||y.a-x.a),T=U[0];
+  const tile=(a,b,c)=>el('div',{},el('div',{class:'sub'},a),el('b',{},b),el('div',{class:'sub'},c));
+  $('sum').replaceChildren(el('h2',{},S.p==='12'?`近 12 個月的${kn}`:`${S.p} 年的${kn}`),el('div',{class:'sub'},R[1]>today?'含已排定還沒發行的':S.p==='12'?`到 ${R[1]} 為止的一年`:S.p==='2024'?'少了已到期的短天期券，總額偏低':''),
+    el('div',{class:'tiles'},tile('發行金額',fx(tot,0)+' 億',P?`比前一年 ${sg((tot/P-1)*100,1)}%`:''),tile('案件',`${cases(A)} 件`,`共 ${A.length} 檔券`),tile('發行人',`${new Set(A.map(b=>b.c)).size} 家`,''),tile(S.by==='a'?'承銷金額最多':'承銷件數最多',T?T.n:'–',T?`${fx(T.a,0)} 億，${T.c} 件`:'')));
+  months();
+  $('usub').textContent=`${S.p==='12'?'近 12 個月':S.p+' 年'}，登記的主辦承銷商。另有 ${fx(own,0)} 億是自行銷售或未登記。點名字看明細`;
+  const ua=sum(A)-own,mx=Math.max(...U.map(u=>S.by==='a'?u.a:u.c));
+  table($('und'),[['名次'],['承銷商',1],['',1],['金額 億'],['占比 %'],['件數'],['發行人']],U.map((u,i)=>[i+1,link(u.n),hbar(S.by==='a'?u.a:u.c,mx),fx(u.a,0),fx(u.a/ua*100,1),u.c,u.i]));
+  const ig=new Map();for(const b of A){const x=ig.get(b.c)||ig.set(b.c,{n:b.n,a:0,c:new Set}).get(b.c);x.a+=b.a;x.c.add(cid(b))}
+  const I=[...ig.values()].sort((x,y)=>y.a-x.a).slice(0,10);table($('iss'),[['名次'],['發行人',1],['',1],['金額 億'],['占比 %'],['件數']],I.map((x,i)=>[i+1,link(x.n),hbar(x.a,I[0].a),fx(x.a,0),fx(x.a/tot*100,1),x.c.size]));
+  coupon();list()}
+function months(){const M=new Map();for(const b of TW)if(b.d>='2025'&&(S.k<0||b.k===S.k)){const m=b.d.slice(0,7);(M.get(m)||M.set(m,[0,0]).get(m))[b.k]+=b.a}
+  const A=[];for(let y=2025,m=1,e=[...M.keys()].sort().at(-1);;m===12?(y++,m=1):m++){const k=`${y}-${String(m).padStart(2,'0')}`;if(k>e)break;A.push([k,M.get(k)||[0,0]])}
+  $('lg1').replaceChildren(...KIND.map((n,i)=>S.k<0||S.k===i?el('span',{},el('i',{class:'sw',style:`background:var(--k${i})`}),n):''));
+  const p=plot($('c1'),250,0,Math.max(...A.map(a=>a[1][0]+a[1][1])),0),bw=(p.W-p.L-p.R)/A.length,w=Math.min(24,bw*.66),ev=Math.ceil(A.length*50/(p.W-p.L-p.R));
+  A.forEach(([m,v],i)=>{const x=p.L+bw*(i+.5),g=sv('g',{tabindex:0,role:'img','aria-label':`${m} 發行 ${fx(v[0]+v[1],0)} 億`});g.append(sv('rect',{x:x-bw/2,y:p.T,width:bw,height:p.H-p.T-p.B,fill:'transparent'}));
+    if(v[0])g.append(v[1]?sv('rect',{x:x-w/2,y:p.y(v[0]),width:w,height:p.y(0)-p.y(v[0]),fill:'var(--k0)'}):col(x,w,p.y(v[0]),p.y(0),'var(--k0)'));if(v[1])g.append(col(x,w,p.y(v[0]+v[1]),p.y(v[0])-(v[0]?2:0),'var(--k1)'));
+    if((A.length-1-i)%ev===0)p.s.append(sv('text',{x:Math.min(x,p.W-18),y:p.H-8,'text-anchor':'middle'},m.slice(2).replace('-','/')));
+    for(const e of['pointermove','focus'])g.addEventListener(e,q=>tip(q,[[m+(m>=today.slice(0,7)?'（還沒結束）':'')],...KIND.map((n,i)=>[n,fx(v[i],0)+' 億']).filter((_,i)=>S.k<0||S.k===i),...(S.k<0?[['合計',fx(v[0]+v[1],0)+' 億']]:[])]));for(const e of['pointerleave','blur'])g.addEventListener(e,hide);p.s.append(g)})}
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const TEN={無擔保:[3,5,7,10],有擔保:[3,5,10],次順位:[7,10,15,0]};
+function coupon(){
+  press($('ord'),Object.keys(TEN).map(o=>[o,o]),S.o,v=>{S.o=v;if(!TEN[v].includes(S.t))S.t=10});press($('ten'),TEN[S.o].map(t=>[t,yr(t)]),S.t,v=>S.t=v);
+  const base=TW.filter(b=>b.o===S.o&&b.g&&(S.k<0||b.k===S.k)),A=base.filter(b=>b.y===S.t),box=$('c2');
+  $('lg2').replaceChildren(...G.map((g,i)=>el('span',{},el('i',{class:'sw',style:`background:var(--k${i});border-radius:5px`}),GN[g])));
+  if(!A.length)box.replaceChildren(el('p',{class:'sub'},'沒有這種新券'));else{
+  const v=A.map(b=>b.p),p=plot(box,300,Math.max(0,Math.min(...v)-.1),Math.max(...v)+.1,2),T=d=>+new Date(d),t0=T('2022-01-01'),t1=Math.max(T(today),...A.map(b=>T(b.d))),x=d=>p.L+8+(p.W-p.L-p.R-16)*(T(d)-t0)/(t1-t0);
+  for(let y=2022;T(`${y}-01-01`)<t1;y++)if(x(`${y}-01-01`)<p.W-20)p.s.append(sv('text',{x:x(`${y}-01-01`),y:p.H-8,'text-anchor':'middle'},y));
+  const pts=A.map(b=>({b,x:x(b.d),y:p.y(b.p)}));for(const q of pts)p.s.append(sv('circle',{cx:q.x,cy:q.y,r:4.5,fill:`var(--k${G.indexOf(q.b.g)})`,stroke:'var(--card)','stroke-width':1.5}));
+  const ring=sv('circle',{r:8,fill:'none',stroke:'var(--text)','stroke-width':1.5,visibility:'hidden'}),hit=sv('rect',{x:p.L,y:p.T,width:p.W-p.L-p.R,height:p.H-p.T-p.B,fill:'transparent'});p.s.append(ring,hit);
+  const off=()=>{hide();ring.setAttribute('visibility','hidden')};
+  hit.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),k=p.W/r.width,mx=(e.clientX-r.left)*k,my=(e.clientY-r.top)*k;let m=null,d=900;for(const q of pts){const z=(q.x-mx)**2+(q.y-my)**2;if(z<d){d=z;m=q}}if(!m)return off();ring.setAttribute('cx',m.x);ring.setAttribute('cy',m.y);ring.setAttribute('visibility','visible');tip(e,[[`${m.b.n} ${m.b.b}`],['發行日',m.b.d],['票面',pct(m.b.p)],['金額',yi(m.b.a)+' 億'],['評等',m.b.r]])});hit.addEventListener('pointerleave',off)}
+  const c0=new Date(Date.now()+288e5-90*864e5).toISOString().slice(0,10),N=base.filter(b=>b.d>c0);
+  $('mh').textContent=`近 90 天新券票面利率的中位數：${S.o}`;
+  table($('mat'),[['評等',1],...TEN[S.o].map(t=>[yr(t)])],G.map(g=>[GN[g],...TEN[S.o].map(t=>{const X=N.filter(b=>b.g===g&&b.y===t);return X.length?el('span',{},pct(med(X.map(b=>b.p))),el('span',{class:'sub'},`（${X.length} 檔）`)):'–'})]))}
+function list(){const q=S.q.trim().toLowerCase(),A=pick(D.bonds,range(S.p)).filter(b=>!q||`${b.n} ${b.b} ${b.i} ${un(b)}`.toLowerCase().includes(q)).reverse();
+  $('tsub').textContent=`${A.length} 檔，新臺幣合計 ${fx(sum(A.filter(b=>!b.f)),0)} 億`;
+  table($('tab'),[['發行日',1],['發行人',1],['債券',1],['種類',1],['年期'],['票面 %'],['金額 億'],['順位',1],['評等',1],['承銷商',1]],A.map(b=>[b.d,b.n,b.b||b.s,KIND[b.k],yr(b.y),b.v?'零息':fx(b.p,3),yi(b.a)+(b.f?'（外幣）':''),b.o,b.r||'–',un(b)]))}
+$('q').addEventListener('input',e=>{S.q=e.target.value;list()});$('clr').addEventListener('click',()=>{S.q=$('q').value='';list()});
+const up=D.bonds.filter(b=>b.d>=today);$('nsub').textContent=up.length?`已登記、還沒發行的 ${cases(up)} 件，新臺幣合計 ${fx(sum(up.filter(b=>!b.f)),0)} 億元。官方大約提前一到兩週登記`:'目前沒有已登記、還沒發行的券';
+if(up.length)table($('next'),[['發行日',1],['發行人',1],['年期'],['票面 %'],['金額 億'],['順位',1],['評等',1],['承銷商',1]],up.map(b=>[b.d,b.n,yr(b.y),fx(b.p,2),yi(b.a)+(b.f?'（外幣）':''),b.o,b.r||'–',un(b)]));
+$('asof').textContent=`資料到 ${D.asof}　來源：櫃買中心`;
+const age=Math.floor((Date.now()-new Date(D.asof+'T00:00:00+08:00'))/864e5);if(age>5)$('stale').append(el('div',{class:'warn'},`⚠ 官方資料停在 ${D.asof}，已經 ${age} 天。遇到連假是正常的。`));
+const sys=matchMedia('(prefers-color-scheme:light)'),mode=()=>document.documentElement.dataset.theme||(sys.matches?'light':'dark');
+const paint=()=>{$('theme').textContent=mode()==='dark'?'☀ 切換淺色':'☾ 切換深色'};
+$('theme').addEventListener('click',()=>{const t=mode()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}paint()});
+sys.addEventListener('change',paint);paint();
+draw();let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;draw()}});
+</script></body></html>
